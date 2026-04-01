@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VeloRide Admin — Control Centre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       LOGIN SCREEN
+  ═══════════════════════════════════════ -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-bg-lines"></div>
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <div class="login-logo">
+            <span class="logo-bolt">⚡</span>
+            <span class="logo-text">VeloRide</span>
+            <span class="logo-sub">ADMIN</span>
+          </div>
+          <p class="login-tagline">Station Control Centre</p>
+        </div>
+
+        <div class="login-body">
+          <div class="form-group-admin mb-4">
+            <label class="admin-label">
+              <i class="bi bi-person-badge me-1"></i> Username
+            </label>
+            <input class="admin-input" id="loginUser" type="text"
+              placeholder="Enter your username" autocomplete="username"
+              onkeydown="if(event.key==='Enter') doLogin()"/>
+          </div>
+          <div class="form-group-admin mb-4">
+            <label class="admin-label">
+              <i class="bi bi-shield-lock me-1"></i> Password
+            </label>
+            <div class="input-with-icon">
+              <input class="admin-input" id="loginPass" type="password"
+                placeholder="Enter your password" autocomplete="current-password"
+                onkeydown="if(event.key==='Enter') doLogin()"/>
+              <button class="eye-btn" onclick="togglePassword()" id="eyeBtn">
+                <i class="bi bi-eye" id="eyeIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="loginError" class="login-error d-none"></div>
+
+          <button class="btn-admin-login w-100" id="loginBtn" onclick="doLogin()">
+            <span id="loginBtnText">
+              <i class="bi bi-arrow-right-circle me-2"></i>Access Dashboard
+            </span>
+          </button>
+        </div>
+
+        <div class="login-footer">
+          <div class="credentials-hint">
+            <div class="hint-title"><i class="bi bi-info-circle me-1"></i>Demo Credentials</div>
+            <div class="cred-grid">
+              <div class="cred-row" onclick="fillCreds('superadmin','Admin@1234')">
+                <span class="cred-badge super">SUPER</span>
+                <span class="cred-user">superadmin</span>
+                <span class="cred-pass">Admin@1234</span>
+              </div>
+              <div class="cred-row" onclick="fillCreds('delhi_mgr','Delhi@5678')">
+                <span class="cred-badge mgr">MGR</span>
+                <span class="cred-user">delhi_mgr</span>
+                <span class="cred-pass">Delhi@5678</span>
+              </div>
+              <div class="cred-row" onclick="fillCreds('goa_staff','Goa@3456')">
+                <span class="cred-badge staff">STAFF</span>
+                <span class="cred-user">goa_staff</span>
+                <span class="cred-pass">Goa@3456</span>
+              </div>
+              <div class="cred-row" onclick="fillCreds('manali_mgr','Manali@7890')">
+                <span class="cred-badge mgr">MGR</span>
+                <span class="cred-user">manali_mgr</span>
+                <span class="cred-pass">Manali@7890</span>
+              </div>
+              <div class="cred-row" onclick="fillCreds('leh_staff','Leh@2345')">
+                <span class="cred-badge staff">STAFF</span>
+                <span class="cred-user">leh_staff</span>
+                <span class="cred-pass">Leh@2345</span>
+              </div>
+            </div>
+            <p class="hint-note">Click any row to auto-fill credentials</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       DASHBOARD
+  ═══════════════════════════════════════ -->
+  <div id="dashboard" class="dashboard d-none">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-bolt">⚡</span>
+        <span>VeloRide</span>
+        <span class="sidebar-admin-tag">ADMIN</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item active" data-page="verify" onclick="showPage('verify')">
+          <i class="bi bi-qr-code-scan"></i>
+          <span>Verify Booking</span>
+        </a>
+        <a class="nav-item" data-page="bookings" onclick="showPage('bookings')">
+          <i class="bi bi-card-list"></i>
+          <span>All Bookings</span>
+        </a>
+        <a class="nav-item" data-page="dashboard" onclick="showPage('dashboard')">
+          <i class="bi bi-grid-1x2"></i>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item" data-page="activity" onclick="showPage('activity')">
+          <i class="bi bi-clock-history"></i>
+          <span>Activity Log</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="su-avatar" id="sidebarAvatar">RA</div>
+        <div class="su-info">
+          <div class="su-name" id="sidebarName">Admin</div>
+          <div class="su-role" id="sidebarRole">staff</div>
+        </div>
+        <button class="su-logout" onclick="doLogout()" title="Logout">
+          <i class="bi bi-box-arrow-right"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle d-lg-none" onclick="toggleSidebar()">
+            <i class="bi bi-list"></i>
+          </button>
+          <div class="topbar-title" id="topbarTitle">Verify Booking</div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-city" id="topbarCity"></div>
+          <div class="topbar-time" id="topbarTime"></div>
+        </div>
+      </header>
+
+      <!-- ─── PAGE: VERIFY ─── -->
+      <section id="page-verify" class="page-content">
+        <div class="verify-layout">
+
+          <!-- Code Entry Panel -->
+          <div class="verify-input-panel">
+            <div class="panel-label">
+              <i class="bi bi-upc-scan me-2"></i>Enter Booking Code
+            </div>
+            <div class="code-entry-area">
+              <input class="code-input-giant" id="verifyCode" type="text"
+                maxlength="8" placeholder="BRXXXXXX"
+                oninput="this.value=this.value.toUpperCase()"
+                onkeydown="if(event.key==='Enter') verifyBooking()"/>
+              <button class="btn-verify" onclick="verifyBooking()" id="verifyBtn">
+                <i class="bi bi-search me-2"></i>Verify
+              </button>
+            </div>
+            <div id="verifyError" class="verify-error d-none"></div>
+            <div class="quick-actions mt-3" id="quickActions" style="display:none!important">
+              <button class="btn-action-start" id="btnStartRide" onclick="adminStartRide()">
+                <i class="bi bi-play-fill me-2"></i>Start Ride
+              </button>
+              <button class="btn-action-end" id="btnEndRide" onclick="adminEndRide()">
+                <i class="bi bi-stop-fill me-2"></i>End Ride & Bill
+              </button>
+            </div>
+          </div>
+
+          <!-- Booking Detail Card -->
+          <div class="booking-detail-panel" id="bookingDetailPanel">
+            <div class="detail-placeholder" id="detailPlaceholder">
+              <div class="placeholder-icon"><i class="bi bi-upc"></i></div>
+              <p>Enter a booking code above to see full details</p>
+            </div>
+            <div id="bookingDetailContent" class="d-none"></div>
+          </div>
+
+        </div>
+
+        <!-- Live Timer (shown when active ride) -->
+        <div id="liveTimerSection" class="live-timer-section d-none">
+          <div class="timer-header">
+            <i class="bi bi-stopwatch me-2"></i>Live Ride Timer
+          </div>
+          <div class="live-timer" id="liveTimerDisplay">00:00:00</div>
+          <div class="timer-meta" id="timerMeta"></div>
+        </div>
+      </section>
+
+      <!-- ─── PAGE: ALL BOOKINGS ─── -->
+      <section id="page-bookings" class="page-content d-none">
+        <div class="bookings-toolbar">
+          <div class="toolbar-filters">
+            <div class="filter-search">
+              <i class="bi bi-search"></i>
+              <input type="text" id="searchInput" placeholder="Search name, code, phone…"
+                oninput="debounceSearch()" class="filter-input"/>
+            </div>
+            <select class="filter-select" id="statusFilter" onchange="loadBookingsList()">
+              <option value="">All Statuses</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <select class="filter-select" id="cityFilter" onchange="loadBookingsList()">
+              <option value="">All Cities</option>
+            </select>
+          </div>
+          <button class="btn-refresh" onclick="loadBookingsList()">
+            <i class="bi bi-arrow-clockwise"></i>
+          </button>
+        </div>
+
+        <div class="bookings-table-wrap">
+          <table class="bookings-table" id="bookingsTable">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Vehicle</th>
+                <th>City</th>
+                <th>Status</th>
+                <th>Start</th>
+                <th>Duration</th>
+                <th>Amount</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsBody">
+              <tr><td colspan="10" class="table-loading">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination-bar" id="paginationBar"></div>
+      </section>
+
+      <!-- ─── PAGE: DASHBOARD ─── -->
+      <section id="page-dashboard" class="page-content d-none">
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card stat-confirmed">
+            <div class="stat-icon"><i class="bi bi-clock"></i></div>
+            <div class="stat-num" id="statConfirmed">—</div>
+            <div class="stat-label">Confirmed</div>
+          </div>
+          <div class="stat-card stat-active">
+            <div class="stat-icon"><i class="bi bi-bicycle"></i></div>
+            <div class="stat-num" id="statActive">—</div>
+            <div class="stat-label">Active Rides</div>
+          </div>
+          <div class="stat-card stat-completed">
+            <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+            <div class="stat-num" id="statCompleted">—</div>
+            <div class="stat-label">Completed</div>
+          </div>
+          <div class="stat-card stat-revenue">
+            <div class="stat-icon"><i class="bi bi-currency-rupee"></i></div>
+            <div class="stat-num" id="statRevenue">—</div>
+            <div class="stat-label">Total Revenue</div>
+          </div>
+          <div class="stat-card stat-today">
+            <div class="stat-icon"><i class="bi bi-calendar-day"></i></div>
+            <div class="stat-num" id="statToday">—</div>
+            <div class="stat-label">Today's Bookings</div>
+          </div>
+          <div class="stat-card stat-today-rev">
+            <div class="stat-icon"><i class="bi bi-graph-up-arrow"></i></div>
+            <div class="stat-num" id="statTodayRev">—</div>
+            <div class="stat-label">Today's Revenue</div>
+          </div>
+        </div>
+
+        <div class="recent-section">
+          <div class="recent-header">
+            <span><i class="bi bi-activity me-2"></i>Recent Bookings</span>
+            <button onclick="showPage('bookings')" class="btn-see-all">See all →</button>
+          </div>
+          <div id="recentBookingsContent"></div>
+        </div>
+      </section>
+
+      <!-- ─── PAGE: ACTIVITY LOG ─── -->
+      <section id="page-activity" class="page-content d-none">
+        <div class="activity-log-wrap" id="activityLogContent">
+          <div class="table-loading">Loading activity log…</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- BILL MODAL -->
+  <div class="modal fade" id="billModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content admin-modal">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">
+            <i class="bi bi-receipt me-2" style="color:var(--accent)"></i>Final Bill
+          </h5>
+          <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="billModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
